@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "taxlocus",
+  "version": "1.0.0",
+  "description": "US sales-tax and payroll-tax answers from dated, cited official sources: rates by address, product taxability, economic nexus, filing calendars and payroll reference rates.",
+  "author": {
+    "name": "TaxLocus",
+    "url": "https://taxlocus.com"
+  },
+  "homepage": "https://taxlocus.com/mcp",
+  "repository": "https://github.com/Ringzero787/taxlocus-skills",
+  "license": "MIT",
+  "keywords": ["sales tax", "payroll tax", "economic nexus", "taxability", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "TaxLocus",
+        "shortDescription": "US sales and payroll tax",
+        "longDescription": "TaxLocus answers US sales-tax and payroll-tax questions from dated official sources, and every answer carries its citation.\n\nUse it to look up the combined sales tax rate for a US address or ZIP code, with the state, county, city and district breakdown and the state's sourcing rule; check whether a kind of product or service is taxable in a state; see whether sales into a state have crossed its economic-nexus threshold; find a state's filing frequency and return due dates; and look up payroll reference rates (FICA, FUTA, state income tax, SUTA wage bases, local income taxes and reciprocity).\n\nFor businesses that track nexus, it can also record sales and refunds for a tracked seller and keep registration, filing frequency and filed periods, but only when you ask.\n\nLimits: United States only (no VAT or GST). It is reference data, not tax or legal advice, and it does not calculate payroll withholding. When an address can't be placed exactly or a rule is not yet settled, the answer says so instead of giving a tax amount.",
+        "developerName": "TaxLocus",
+        "category": "Finance",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://taxlocus.com",
+        "supportURL": "https://taxlocus.com/contact",
+        "privacyPolicyURL": "https://taxlocus.com/privacy",
+        "termsOfServiceURL": "https://taxlocus.com/terms",
+        "defaultPrompt": [
+          "What is the sales tax rate for an order shipping to ZIP 90012?",
+          "Is clothing taxable in Minnesota and New York?",
+          "I sold $120,000 into Pennsylvania this year. Do I have economic nexus there?"
+        ],
+        "brandColor": "#0E2342",
+        "composerIcon": "./assets/logo.svg",
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
+}
