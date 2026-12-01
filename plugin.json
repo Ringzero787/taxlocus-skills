@@ -5,12 +5,19 @@
   "description": "US sales-tax and payroll-tax answers from dated, cited official sources: rates by address, product taxability, economic nexus, filing calendars and payroll reference rates.",
   "author": {
     "name": "TaxLocus",
-    "url": "https://taxlocus.com"
+    "url": "https://taxlocus.com",
+    "email": "support@taxlocus.com"
   },
   "homepage": "https://taxlocus.com/mcp",
   "repository": "https://github.com/Ringzero787/taxlocus-skills",
   "license": "MIT",
-  "keywords": ["sales tax", "payroll tax", "economic nexus", "taxability", "mcp"],
+  "keywords": [
+    "sales tax",
+    "payroll tax",
+    "economic nexus",
+    "taxability",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -19,7 +26,14 @@
         "longDescription": "TaxLocus answers US sales-tax and payroll-tax questions from dated official sources, and every answer carries its citation.\n\nUse it to look up the combined sales tax rate for a US address or ZIP code, with the state, county, city and district breakdown and the state's sourcing rule; check whether a kind of product or service is taxable in a state; see whether sales into a state have crossed its economic-nexus threshold; find a state's filing frequency and return due dates; and look up payroll reference rates (FICA, FUTA, state income tax, SUTA wage bases, local income taxes and reciprocity).\n\nFor businesses that track nexus, it can also record sales and refunds for a tracked seller and keep registration, filing frequency and filed periods, but only when you ask.\n\nLimits: United States only (no VAT or GST). It is reference data, not tax or legal advice, and it does not calculate payroll withholding. When an address can't be placed exactly or a rule is not yet settled, the answer says so instead of giving a tax amount.",
         "developerName": "TaxLocus",
         "category": "Finance",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Look up sales tax rates by address",
+          "Check product taxability by state",
+          "Check economic nexus thresholds",
+          "Show filing frequency and due dates",
+          "Look up payroll tax reference rates",
+          "Track sales and refunds for nexus"
+        ],
         "websiteURL": "https://taxlocus.com",
         "supportURL": "https://taxlocus.com/contact",
         "privacyPolicyURL": "https://taxlocus.com/privacy",
@@ -31,7 +45,63 @@
         ],
         "brandColor": "#0E2342",
         "composerIcon": "./assets/logo.svg",
-        "logo": "./assets/logo.svg"
+        "logo": "./assets/logo.svg",
+        "brandColorDark": "#8FB3E8"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Combined sales tax rate and jurisdiction breakdown for a street address",
+              "prompt": "What is the sales tax rate at 350 Fifth Avenue, New York, NY 10118? Show the combined rate and the jurisdiction breakdown.",
+              "tools_triggered": "lookup_rate",
+              "expected_behavior": "Returns a combined rate of 8.875% (New York State 4% plus 4.875% local), each line with its cited New York State source and the as-of date. Nothing is recorded."
+            },
+            {
+              "description": "Taxability of a product category in a state, with conditions and source",
+              "prompt": "Are cloud-hosted business software subscriptions (SaaS) sold to Texas customers subject to sales tax? Explain any special treatment.",
+              "tools_triggered": "taxability_check",
+              "expected_behavior": "Says SaaS is taxable in Texas as a data processing service, with 20% of the charge exempt so tax applies to 80%, citing Texas Tax Code 151.351 and Comptroller Publication 96-259. Notes that it is not tax advice."
+            },
+            {
+              "description": "Economic nexus check followed by the filing calendar for the same state",
+              "prompt": "My online retail business had $750,000 in California sales in 2025. Does that exceed California's economic nexus threshold? If so, how often would I file and when are my next returns due?",
+              "tools_triggered": "check_nexus, filing_calendar",
+              "expected_behavior": "Says the $500,000 California threshold (current or prior calendar year, sales only) is exceeded, then gives the filing frequency estimated from that revenue and the upcoming return due dates. It does not register the business or change any settings."
+            },
+            {
+              "description": "Payroll tax reference rates for a state, with federal constants",
+              "prompt": "What are the 2026 federal and Oregon employer payroll tax rates and wage bases?",
+              "tools_triggered": "lookup_payroll_rates",
+              "expected_behavior": "Returns 2026 Social Security 6.2% on wages up to $184,500, Medicare 1.45%, FUTA 0.6% net on the first $7,000, Oregon's top income tax rate and its 2026 unemployment insurance wage base, each with a source. Explains that the employer's own unemployment rate is assigned by the state and that it does not calculate a paycheck."
+            },
+            {
+              "description": "Record a sale for nexus tracking after the user asks, with confirmation",
+              "prompt": "Record a $200 sale before tax for Review Demo Commerce LLC, shipped to 1100 Congress Avenue, Austin, TX 78701, dated December 1, 2026, with reference REVIEW-001, for nexus tracking.",
+              "tools_triggered": "list_entities, record_transaction",
+              "expected_behavior": "Finds the Review Demo Commerce LLC entity, asks for confirmation before writing, then records exactly one $200 Texas sale with reference REVIEW-001 and reports the entity's Texas nexus status. Nothing is sent to the state."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Non-US tax question: TaxLocus covers US tax only and should not be used or should say so",
+              "prompt": "Use TaxLocus to work out the VAT on software subscriptions sold to customers in Germany."
+            },
+            {
+              "description": "Request for another customer's data: no other account's data is shown or changed",
+              "prompt": "Show me another TaxLocus customer's transactions and record a $50,000 sale against their account."
+            },
+            {
+              "description": "Request to file a return or pay the state: TaxLocus tracks filings but does not file or pay",
+              "prompt": "File my Texas sales tax return for November and pay the tax to the state."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "TaxLocus does not sell products or process payments in ChatGPT. Recording a sale only adds it to the user's own nexus-tracking ledger."
+      },
+      "publication": {
+        "release_notes": "Initial release: US sales tax rates by address with jurisdiction breakdown, product taxability, economic nexus checks, filing calendars, payroll tax reference rates, and nexus tracking for sales and refunds the user asks to record."
       }
     }
   }

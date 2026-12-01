@@ -1,7 +1,7 @@
 ---
 name: taxlocus-sales-tax
 description: Use the TaxLocus connector to answer US sales tax questions accurately: combined rate lookups, economic nexus, product taxability, and filing calendars. Apply when the user asks about US sales tax rates ("how much sales tax on…"), economic nexus / where they must collect, whether a product is taxable in a state, sales-tax filing due dates, or tracking nexus over time. Picks the right tool, explains the sourcing and nexus rules, and surfaces the source citation.
-license: Apache-2.0
+license: MIT
 category: finance
 ---
 

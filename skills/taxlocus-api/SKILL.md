@@ -1,7 +1,7 @@
 ---
 name: taxlocus-api
 description: Integrate the TaxLocus US sales-tax API: real-time rate lookups, cart/checkout tax calculation, economic-nexus tracking, product taxability, exemption certificates, and state-return worksheets. Use when asked to "add sales tax", "calculate US sales tax at checkout", "integrate TaxLocus", "track economic nexus", or "is this product taxable in <state>".
-license: Apache-2.0
+license: MIT
 category: api-integration
 ---
 

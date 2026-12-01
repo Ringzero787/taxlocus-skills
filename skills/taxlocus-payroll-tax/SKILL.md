@@ -1,7 +1,7 @@
 ---
 name: taxlocus-payroll-tax
 description: Use the TaxLocus connector to answer US payroll-tax questions — federal FICA/FUTA, state personal income tax and SUTA wage bases, state reciprocity, and local (city/county/municipal) income tax in PA, OH, IN, MD, MI, NY, MO, DE. Apply when the user asks "what's the local income tax in <city>", "what's the SUTA wage base in <state>", "is there reciprocity between <A> and <B>", "what's the FICA cap this year", or general "how much payroll tax for…" questions. Returns rate data with citations. NOT a withholding calculation engine — picks the right rate, surfaces coverage gaps honestly, and enforces the not-tax-advice guardrail.
-license: Apache-2.0
+license: MIT
 category: finance
 ---
 
