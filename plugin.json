@@ -98,7 +98,8 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "TaxLocus does not sell products or process payments in ChatGPT. Recording a sale only adds it to the user's own nexus-tracking ledger."
+        "commerce_description": "TaxLocus does not sell products or process payments in ChatGPT. Recording a sale only adds it to the user's own nexus-tracking ledger.",
+        "demo_recording_url": "https://www.loom.com/share/c52faf2a204b467a96c4963bdecc6e0f"
       },
       "publication": {
         "release_notes": "Initial release: US sales tax rates by address with jurisdiction breakdown, product taxability, economic nexus checks, filing calendars, payroll tax reference rates, and nexus tracking for sales and refunds the user asks to record."
