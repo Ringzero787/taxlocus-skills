@@ -44,8 +44,8 @@
           "I sold $120,000 into Pennsylvania this year. Do I have economic nexus there?"
         ],
         "brandColor": "#0E2342",
-        "composerIcon": "./assets/logo.svg",
-        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
         "brandColorDark": "#8FB3E8"
       },
       "review": {
