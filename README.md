@@ -40,6 +40,36 @@ https://api.taxlocus.com/mcp
 
 The server challenges unauthenticated requests with `401 Unauthorized` and `WWW-Authenticate: Bearer resource_metadata="https://api.taxlocus.com/.well-known/oauth-protected-resource"`, guiding the client through PKCE sign-in.
 
+
+### ChatGPT
+
+On ChatGPT web, go to [chatgpt.com/plugins](https://chatgpt.com/plugins), select **+**, then **Add custom MCP server**. Name it TaxLocus, enter `https://api.taxlocus.com/mcp`, choose **OAuth**, select **Create as a plugin**, install it, and sign in. In a chat, type `@` and pick TaxLocus. (OpenAI offers custom MCP servers on Business, Enterprise and Edu workspaces, and on Pro with read-only tools.)
+
+### Codex (CLI, IDE extension, ChatGPT desktop app)
+
+```bash
+codex mcp add taxlocus --url https://api.taxlocus.com/mcp
+codex mcp login taxlocus
+```
+
+or in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.taxlocus]
+url = "https://api.taxlocus.com/mcp"
+```
+
+then `codex mcp login taxlocus`.
+
+### Install as a plugin (skills and MCP server together)
+
+This repository is an [Agent Plugins](https://agent-plugins.org) package: `plugin.json` at the root, the skills in `skills/`, and the MCP server in `mcp.json`. To add it to Codex or the ChatGPT desktop app as a marketplace:
+
+```bash
+codex plugin marketplace add Ringzero787/taxlocus-skills
+```
+
+then install **TaxLocus** from the Plugins Directory.
 ---
 
 ## Available MCP Tools (16)
@@ -67,13 +97,13 @@ The server challenges unauthenticated requests with `401 Unauthorized` and `WWW-
 
 ## Agent Skills
 
-Each skill lives in its own folder with a `SKILL.md`:
+Each skill lives in its own folder under `skills/` with a `SKILL.md` ([Agent Skills](https://agentskills.io) format), so Claude, Codex, Cursor and other agents that read SKILL.md files can use them:
 
 | Skill | Folder | What it does |
 |---|---|---|
-| **taxlocus-sales-tax** | [`taxlocus-sales-tax/`](./taxlocus-sales-tax/SKILL.md) | Guides Claude in using the **TaxLocus MCP connector** to answer US sales tax questions — rate lookups, economic nexus, product taxability, and filing calendars. Picks the right tool, applies correct sourcing/nexus rules, treats unknown taxability as "verify" (not exempt), surfaces source citations, and enforces the US-only / not-tax-advice guardrails. |
-| **taxlocus-payroll-tax** | [`taxlocus-payroll-tax/`](./taxlocus-payroll-tax/SKILL.md) | Guides Claude in answering US **payroll-tax** questions via TaxLocus — federal FICA/FUTA, state PIT and SUTA wage bases, state reciprocity, and local income tax in 8 states (PA, OH, IN, MD, MI, NY, MO, DE). Surfaces coverage gaps honestly for non-covered states, refuses to compute paycheck withholding, and enforces the not-tax-advice / not-withholding-tables guardrail. |
-| **taxlocus-api** | [`taxlocus-api/`](./taxlocus-api/SKILL.md) | Guides AI coding assistants in **integrating the TaxLocus REST API / MCP** into a codebase — rate lookups, cart/checkout tax calculation, economic-nexus tracking, taxability, exemption certificates, and state-return worksheets (local schedules are not filled in). |
+| **taxlocus-sales-tax** | [`skills/taxlocus-sales-tax/`](./skills/taxlocus-sales-tax/SKILL.md) | Guides the assistant in using the **TaxLocus MCP connector** to answer US sales tax questions — rate lookups, economic nexus, product taxability, and filing calendars. Picks the right tool, applies correct sourcing/nexus rules, treats unknown taxability as "verify" (not exempt), surfaces source citations, and enforces the US-only / not-tax-advice guardrails. |
+| **taxlocus-payroll-tax** | [`skills/taxlocus-payroll-tax/`](./skills/taxlocus-payroll-tax/SKILL.md) | Guides the assistant in answering US **payroll-tax** questions via TaxLocus — federal FICA/FUTA, state PIT and SUTA wage bases, state reciprocity, and local income tax in 8 states (PA, OH, IN, MD, MI, NY, MO, DE). Surfaces coverage gaps honestly for non-covered states, refuses to compute paycheck withholding, and enforces the not-tax-advice / not-withholding-tables guardrail. |
+| **taxlocus-api** | [`skills/taxlocus-api/`](./skills/taxlocus-api/SKILL.md) | Guides AI coding assistants in **integrating the TaxLocus REST API / MCP** into a codebase — rate lookups, cart/checkout tax calculation, economic-nexus tracking, taxability, exemption certificates, and state-return worksheets (local schedules are not filled in). |
 
 ## Links
 
@@ -82,10 +112,8 @@ Each skill lives in its own folder with a `SKILL.md`:
 - REST API docs: https://api.taxlocus.com/docs
 - Open dataset (CC-BY-4.0): https://github.com/Ringzero787/taxlocus-data
 
-## License
-
-Apache-2.0. TaxLocus output is informational only — not tax or legal advice;
-verify against the cited source before relying on a value for compliance.
+TaxLocus output is informational only, not tax or legal advice; verify against
+the cited source before relying on a value for compliance.
 
 ---
 
